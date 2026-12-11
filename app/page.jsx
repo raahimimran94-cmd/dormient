@@ -13,7 +13,10 @@ const [draft, setDraft] = useState('');
 function startProject(event) {
   event.preventDefault();
   setIdea(draft.trim());
-  window.location.hash = 'builder';
+  if (window.location.hash !== '#builder') {
+    window.history.pushState(null, '', '#builder');
+  }
+  document.getElementById('builder')?.scrollIntoView({ block: 'start' });
 }
 return <><header><nav className="wrap"><a className="brand" href="#top"><img src="/mark.png" alt=""/> DORMIENT <b>DIGITAL</b></a><div className="navlinks"><a href="#services">Services</a><a href="#process">Process</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="/catalogue.pdf">Catalogue</a></div><a className="navcta" href="#builder">Start a project ↗</a></nav></header>
 <main id="top"><section className="hero"><div className="art" aria-hidden="true"><div className="orbit"/><div className="objectStack"><div className="objectDepth"/><div className="sculpture"/></div></div><div className="wrap heroInner"><p className="eyebrow"><i/> WEBSITES · COMMERCE · SOFTWARE</p><h1>If it runs on a screen,<br/><em>we build it.</em></h1><p className="intro">Tell us what you have in mind. We’ll turn it into a project brief, a tailored demo and a fixed quote.</p><form className="ideaForm" onSubmit={startProject}><input aria-label="Your project idea" value={draft} onChange={event=>setDraft(event.target.value)} placeholder="e.g. An online shop for my coffee business" maxLength={200}/><button className="action">Build my project <span aria-hidden="true">↗</span></button></form><div className="ideaExamples"><span>Try an example</span>{['Dental clinic','Coffee shop','Yoga studio'].map(example=><button key={example} type="button" onClick={()=>setDraft('A website for my ' + example.toLowerCase())}>{example}</button>)}</div></div></section>
